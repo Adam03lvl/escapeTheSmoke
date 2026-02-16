@@ -18,6 +18,7 @@ upm-ci.log
 .vs/
 
 # The rest are general best practices for Unity projects
+/project/.utmp/
 /project/.Editor/
 /project/[Ll]ibrary/
 /project/[Tt]emp/
@@ -96,5 +97,3 @@ crashlytics-build.properties
 # Format files
 *.preformat.bak
 *.preformat.bak.meta
-
-/project/Library
