@@ -6,6 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Collider))]
 public class ContactPointGrabInteractable : XRGrabInteractable
 {
+  public Collider myCollider;
   private Transform dynamicAttachTransform;
 
   protected override void Awake()
@@ -36,24 +37,7 @@ public class ContactPointGrabInteractable : XRGrabInteractable
         ? nearFarInteractor.attachTransform
         : (nearFarInteractor as MonoBehaviour).transform;
 
-    Collider[] myColliders = GetComponentsInChildren<Collider>();
-
-    Vector3 bestPoint = interactorTransform.position;
-    float closestDist = float.MaxValue;
-
-    foreach (var col in myColliders)
-    {
-      Vector3 closest = col.ClosestPoint(interactorTransform.position);
-      float dist = Vector3.Distance(closest, interactorTransform.position);
-
-      if (dist < closestDist)
-      {
-        closestDist = dist;
-        bestPoint = closest;
-      }
-    }
-
-    dynamicAttachTransform.position = bestPoint;
+    dynamicAttachTransform.position = myCollider.ClosestPoint(interactorTransform.position);;
     dynamicAttachTransform.rotation = interactorTransform.rotation;
   }
 }
