@@ -3,8 +3,22 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class TubeSlot : MonoBehaviour
 {
-  public bool IsOn = false;
-  public Color hintColor;
+  public int substanceID = 0;
+  public bool IsOn { get; private set; } = false;
+  public bool IsCorrect { get; private set; } = false;
+
+  public Color Hint;
+  public Color Off;
+  public Color Wrong;
+  public MeshRenderer outline;
+
+  private Material mat;
+
+  private void Awake()
+  {
+    mat = outline.material;
+    setOutlineColor(Off);
+  }
 
   private void OnTriggerEnter(Collider other)
   {
@@ -19,6 +33,17 @@ public class TubeSlot : MonoBehaviour
         other.transform.rotation = transform.rotation;
         other.attachedRigidbody.freezeRotation = true;
         IsOn = true;
+
+        if(other.name.Equals(substanceID.ToString()) || substanceID == -1)
+        {
+          IsCorrect = true;
+          setOutlineColor(other.GetComponent<MeshRenderer>().material.color);
+        }
+        else
+        {
+          IsCorrect = false;
+          setOutlineColor(Wrong);
+        } 
       }
     }
   }
@@ -30,6 +55,7 @@ public class TubeSlot : MonoBehaviour
       setHintAlpha(0f);
       other.attachedRigidbody.freezeRotation = false;
       IsOn = false;
+      setOutlineColor(Off);
     }
   }
 
@@ -41,7 +67,12 @@ public class TubeSlot : MonoBehaviour
 
   private void setHintAlpha(float a)
   {
-    hintColor.a = a;
-    GetComponent<MeshRenderer>().material.SetColor("_BaseColor", hintColor);
+    Hint.a = a;
+    GetComponent<MeshRenderer>().material.SetColor("_BaseColor", Hint);
+  }
+
+  private void setOutlineColor(Color color)
+  {
+    mat.SetColor("_BaseColor", color);
   }
 }

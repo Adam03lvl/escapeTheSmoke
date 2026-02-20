@@ -5,7 +5,7 @@ public class InstructionManager : MonoBehaviour
 {
   public static InstructionManager Instance { get; private set; }
 
-  public List<GameObject> instructions;
+  public List<GameObject> instructions = new List<GameObject>();
   private int currentInstruction = 0;
 
   private void Awake()
@@ -28,4 +28,5 @@ public class InstructionManager : MonoBehaviour
     currentInstruction++;
     instructions[currentInstruction].SetActive(true);
   }
+
 }
