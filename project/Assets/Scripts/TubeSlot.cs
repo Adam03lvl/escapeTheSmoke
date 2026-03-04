@@ -34,7 +34,7 @@ public class TubeSlot : MonoBehaviour
         other.attachedRigidbody.freezeRotation = true;
         IsOn = true;
 
-        if(other.name.Equals(substanceID.ToString()) || substanceID == -1)
+        if (other.name.Equals(substanceID.ToString()) || substanceID == -1)
         {
           IsCorrect = true;
           setOutlineColor(other.GetComponent<MeshRenderer>().material.color);
@@ -43,7 +43,7 @@ public class TubeSlot : MonoBehaviour
         {
           IsCorrect = false;
           setOutlineColor(Wrong);
-        } 
+        }
       }
     }
   }
