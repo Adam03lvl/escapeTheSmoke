@@ -5,6 +5,9 @@ EditorUserSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 4
   m_ConfigSettings:
+    GraphicsSettingsInspector_UserSettings:
+      value: 18134705175a055722080a3115371d4a0d55006876786860616b0471b8b4676aacb72ba5a52a362c3c0ee63201181433fe3e101bf3250b06144ca74c24f1190708e016c213c61a52f91c12cac80fd8edd298e1e4d1fde2cacddeacbcc1fee7eef0e3b6faa69af9ceaeaaec81a6d2c2c8c8c4b2e5dfd5ccd3f8cf
+      flags: 0
     RecentlyUsedSceneGuid-0:
       value: 025303070653595f54585b7516215a4412154d7b2e2b75667b7d4a37b6e6373a
       flags: 0
@@ -22,6 +25,12 @@ EditorUserSettings:
       flags: 0
     RecentlyUsedSceneGuid-5:
       value: 55070c5f5d07510d0c560e7745765944144e1b727f7b24652f704c31b0b1676f
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 55520c50070d5a0f58585b2611250d444415497a2e7023337e781e64e7e63260
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 5452015e54560f025c5c0e7148265944154e4a7e2e2975622c284867b3b3613c
       flags: 0
     lightmappingBakingProfile:
       value: 51

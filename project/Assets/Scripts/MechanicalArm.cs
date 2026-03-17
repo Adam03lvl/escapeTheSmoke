@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 public class MechanicalArm : MonoBehaviour
@@ -7,7 +6,6 @@ public class MechanicalArm : MonoBehaviour
 
   public Transform handleR;
   public Transform handleL;
-  public TextMeshProUGUI debug;
 
   public GameObject selectorBox;
   public Color hint;
@@ -21,7 +19,6 @@ public class MechanicalArm : MonoBehaviour
     float angleLz = -GetSignedAngle(handleL.rotation.eulerAngles.z);
 
     movement = new Vector3(angleRz, angleLz, angleRx) * 0.01f;
-    debug.text = $"Rotation: {handleR.rotation.eulerAngles}\nMovement: {movement.ToString()}";
 
     transform.position += movement * speed * Time.deltaTime;
   }
