@@ -3,10 +3,13 @@ Shader "Custom/poster"
     Properties
     {
         [MainColor] _BaseColor("Base Color", Color) = (1, 1, 1, 1)
+        [BackColor] _BackColor("Back Color", Color) = (.7, .7, .7, 1)
         [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
+        [NoiseTexture] _NoiseMap("Noise Map", 2D) = "white" {}
         _WaveFrequency ("Wave Frequency", Vector) = (1.0, 1.0, 0, 0)
         _WaveSpeed     ("Wave Speed",     Float) = 1.0
         _WaveAmplitude ("Wave Amplitude", Float) = 0.01
+        _IsGrabbed ("Is Grabbed", Int) = 0
     }
 
     SubShader
@@ -15,6 +18,7 @@ Shader "Custom/poster"
 
         Pass
         {
+          Cull Off
             HLSLPROGRAM
 
             #pragma vertex vert
@@ -26,6 +30,9 @@ Shader "Custom/poster"
             float2 _WaveFrequency;
             float _WaveSpeed;
             float _WaveAmplitude;
+            half4 _BackColor;
+            sampler2D _NoiseMap;
+            int _IsGrabbed;
 
             struct Attributes
             {
@@ -37,9 +44,8 @@ Shader "Custom/poster"
             struct v2f 
             {
                 float4 positionHCS : SV_POSITION;
-                float3 positionWS : POSITION_WS;
+                float3 positionWS : WS_POSITION;
                 float2 uv : TEXCOORD0;
-                float3 normal: NORMAL;
                 float3 normalWS: NORMAL_WS;
                 float3 viewDir: VIEW_DIR;
             };
@@ -56,38 +62,46 @@ Shader "Custom/poster"
             {
               v2f OUT;
 
-              float waveX = sin(_Time.y * _WaveSpeed + IN.positionOS.x * _WaveFrequency.x);
-              float waveZ = sin(_Time.y * _WaveSpeed + IN.positionOS.y * _WaveFrequency.y);
-              IN.positionOS.z += _WaveAmplitude * (waveX + waveZ);
+              if(_IsGrabbed>0){
+                float2 noiseVal = tex2Dlod(_NoiseMap, IN.uv.xyyy);
+
+                float waveX = sin(noiseVal.x * _WaveFrequency.x);
+                float waveZ = sin(noiseVal.y * _WaveFrequency.y);
+
+                IN.positionOS.z += _WaveAmplitude * (waveX + waveZ);
+              }
 
               float3 positionWS = TransformObjectToWorld(IN.positionOS);
               OUT.positionWS = positionWS;
               OUT.viewDir = normalize(_WorldSpaceCameraPos.xyz - positionWS.xyz);
               OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
               OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
-              OUT.normal = IN.normal;
               OUT.normalWS = TransformObjectToWorldNormal(IN.normal);
 
               return OUT;
             }
 
-            half4 frag(v2f IN) : SV_Target
+            half4 frag(v2f IN, half facing: VFACE) : SV_Target
             {
-              half3 totalLighting = half3(.0, .0, .0);
+              IN.normalWS *= (facing > 0 ? 1 : -1);
 
-              for(int i=0; i < 3; i++){
-                Light light = GetAdditionalLight(i, IN.positionWS);
-                half3 specular = LightingSpecular(
-                  light.color, light.direction, 
-                  IN.normalWS, IN.viewDir, 
-                  half4(.01, .01, .01, 1.0), .1);
-                half3 diffuse = LightingLambert(light.color, light.direction, IN.normalWS);
-                totalLighting += (diffuse + specular) * light.distanceAttenuation * light.shadowAttenuation;
+              half3 totalLighting = SampleSH(IN.normalWS);
+
+              Light light = GetAdditionalLight(0, IN.positionWS);
+              half3 specular = LightingSpecular(
+                light.color, light.direction, 
+                IN.normalWS, IN.viewDir, 
+                half4(.5, .5, .5, 1.0), .5);
+              half3 diffuse = LightingLambert(light.color, light.direction, IN.normalWS);
+              totalLighting += (.1*diffuse + .1*specular) * light.shadowAttenuation;
+
+              half4 texColor;
+              if(facing>0){
+                texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
+              }else{
+                texColor = _BackColor;
               }
 
-              totalLighting += 1.5 * SampleSH(IN.normalWS);
-
-              half4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
               return half4(totalLighting * texColor.rgb, texColor.a);
             }
             ENDHLSL

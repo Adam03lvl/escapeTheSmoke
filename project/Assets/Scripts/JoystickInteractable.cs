@@ -27,7 +27,6 @@ public class JoystickInteractable : XRBaseInteractable
 
   protected override void OnSelectExited(SelectExitEventArgs args)
   {
-    //base.OnSelectExited(args);
     transform.position = initPosition;
     if (isForwardFixed)
       transform.rotation = Quaternion.Euler(0, 90, 0);

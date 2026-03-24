@@ -8,65 +8,90 @@ Shader "Custom/lung"
 
     SubShader
     {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" }
+        Tags { 
+          "RenderType" = "Opaque" 
+          "RenderPipeline" = "UniversalPipeline" 
+        }
 
         Pass
         {
-            HLSLPROGRAM
 
-            #pragma vertex vert
-            #pragma fragment frag
+          HLSLPROGRAM
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+          #pragma vertex vert
+          #pragma fragment frag
+          #pragma enable_d3d11_debug_symbols
 
-            struct appdata
-            {
-                float4 positionOS : POSITION;
-                float2 uv : TEXCOORD0;
-                float3 normal: NORMAL;
-            };
+          #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+          #pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
+          #pragma multi_compile _ _SHADOWS_SOFT
 
-            struct v2f
-            {
-                float4 positionHCS : SV_POSITION;
-                float2 uv : TEXCOORD0;
-                float3 normal : NORMAL;
-                float3 lightDir : LIGHTDIR;
-            };
+          #pragma multi_compile_instancing
 
-            TEXTURE2D(_BaseMap);
-            SAMPLER(sampler_BaseMap);
+          #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+          #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-            CBUFFER_START(UnityPerMaterial)
-                half4 _BaseColor;
-                float4 _BaseMap_ST;
-            CBUFFER_END
+          struct appdata
+          {
+              float4 positionOS : POSITION;
+              float2 uv : TEXCOORD0;
+              float3 normal: NORMAL;
+          };
 
-            v2f vert(appdata IN)
-            {
-                v2f OUT;
+          struct v2f 
+          {
+              float4 positionHCS : SV_POSITION;
+              float3 positionWS : WS_POSITION;
+              float2 uv : TEXCOORD0;
+              float3 normalWS: NORMAL_WS;
+              float3 viewDir: VIEW_DIR;
+          };
 
-                float3 positionWS = TransformObjectToWorld(IN.positionOS);
-                Light light = GetAdditionalLight(0, positionWS);
-                OUT.lightDir = light.direction;
+          TEXTURE2D(_BaseMap);
+          SAMPLER(sampler_BaseMap);
 
-                float breath = sin(_Time.y * 2) * 0.5 + 0.5;
-                float breathScale = lerp(0.92, 1.08, breath);
-                IN.positionOS.xz *= breathScale;
-                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
-                OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
-                OUT.normal = IN.normal;
-                return OUT;
-            }
+          CBUFFER_START(UnityPerMaterial)
+              half4 _BaseColor;
+              float4 _BaseMap_ST;
+          CBUFFER_END
 
-            half4 frag(v2f IN) : SV_Target
-            {
-              float light = dot(IN.lightDir, IN.normal);
-              half4 color = light * SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
-              return color;
-            }
-            ENDHLSL
+          v2f vert(appdata IN)
+          {
+            v2f OUT;
+
+            float breath = sin(_Time.y * 2) * 0.5 + 0.5;
+            float3 positionOS = IN.positionOS.xyz;
+
+            float breathScale = lerp(-0.1, 0.4, breath);
+            float directionToOrigin = dot(normalize(positionOS), IN.normal);
+            positionOS += directionToOrigin * IN.normal * breathScale * .01 ;
+
+            float3 positionWS = TransformObjectToWorld(positionOS);
+            OUT.positionWS = positionWS;
+            OUT.viewDir = normalize(_WorldSpaceCameraPos.xyz - positionWS.xyz);
+            OUT.positionHCS = TransformObjectToHClip(positionOS.xyz);
+            OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
+            OUT.normalWS = TransformObjectToWorldNormal(IN.normal);
+
+            return OUT;
+          }
+
+          half4 frag(v2f IN) : SV_Target
+          {
+            half3 totalLighting = SampleSH(IN.normalWS);
+
+            Light light = GetAdditionalLight(0, IN.positionWS);
+            half3 specular = LightingSpecular(
+              light.color, light.direction, 
+              IN.normalWS, IN.viewDir, 
+              half4(.5, .5, .5, 1.0), .5);
+            half3 diffuse = LightingLambert(light.color, light.direction, IN.normalWS);
+            totalLighting += (.1*diffuse + .1*specular) * light.shadowAttenuation;
+
+            half4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
+            return half4(totalLighting * texColor.rgb, texColor.a);
+          }
+          ENDHLSL
         }
     }
 }
