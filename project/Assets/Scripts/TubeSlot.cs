@@ -9,7 +9,6 @@ public class TubeSlot : MonoBehaviour
 
   public Color Hint;
   public Color Off;
-  public Color Wrong;
   public MeshRenderer outline;
 
   private Material mat;
@@ -34,16 +33,7 @@ public class TubeSlot : MonoBehaviour
         other.attachedRigidbody.freezeRotation = true;
         IsOn = true;
 
-        if (other.name.Equals(substanceID.ToString()) || substanceID == -1)
-        {
-          IsCorrect = true;
-          setOutlineColor(other.GetComponent<MeshRenderer>().material.color);
-        }
-        else
-        {
-          IsCorrect = false;
-          setOutlineColor(Wrong);
-        }
+        IsCorrect = other.name.Equals(substanceID.ToString()) || substanceID < 0;
       }
     }
   }

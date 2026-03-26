@@ -226,7 +226,6 @@ GameObject:
   - component: {fileID: 8305483935390942843}
   - component: {fileID: 3522332162694951222}
   - component: {fileID: 8176564188990504580}
-  - component: {fileID: 4690891933612685384}
   - component: {fileID: 7500715120392709}
   m_Layer: 0
   m_Name: Tube
@@ -1743,14 +1742,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!33 &4690891933612685384
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7764114499246922779}
-  m_Mesh: {fileID: 0}
 --- !u!114 &7500715120392709
 MonoBehaviour:
   m_ObjectHideFlags: 0

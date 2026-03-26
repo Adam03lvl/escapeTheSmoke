@@ -11829,5 +11829,4 @@ MonoBehaviour:
   substanceID: 0
   Hint: {r: 0.2783019, g: 1, b: 0.48555878, a: 0}
   Off: {r: 0, g: 0, b: 0, a: 0}
-  Wrong: {r: 1, g: 0, b: 0, a: 0}
   outline: {fileID: 2147390715484716968}
