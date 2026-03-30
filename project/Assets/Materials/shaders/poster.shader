@@ -10,6 +10,7 @@ Shader "Custom/poster"
         _WaveSpeed     ("Wave Speed",     Float) = 1.0
         _WaveAmplitude ("Wave Amplitude", Float) = 0.01
         _IsGrabbed ("Is Grabbed", Int) = 0
+        _IsGazedAt ("Is Gazed At", Int) = 0
     }
 
     SubShader
@@ -33,6 +34,7 @@ Shader "Custom/poster"
             half4 _BackColor;
             sampler2D _NoiseMap;
             int _IsGrabbed;
+            int _IsGazedAt;
 
             struct Attributes
             {
@@ -61,6 +63,10 @@ Shader "Custom/poster"
             v2f vert(Attributes IN)
             {
               v2f OUT;
+
+              if(_IsGazedAt){
+                IN.positionOS += normalize(IN.positionOS) * .2;
+              }
 
               if(_IsGrabbed>0){
                 float2 noiseVal = tex2Dlod(_NoiseMap, IN.uv.xyyy);

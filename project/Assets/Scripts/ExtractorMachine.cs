@@ -1,6 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using UnityEngine;
 
 public class ExtractorMachine : MonoBehaviour
 {
@@ -30,7 +29,7 @@ public class ExtractorMachine : MonoBehaviour
 
       solved = true;
       InstructionManager.Instance.NextInstruction();
-      spawner.DestroyTubes();
+      spawner.DisableTubes();
     }
 
   }

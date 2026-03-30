@@ -1,6 +1,7 @@
-using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class TubeSpawner : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class TubeSpawner : MonoBehaviour
     for (int i = 0; i < slots.Count; i++)
     {
       GameObject tube = Instantiate(TubePefab, slots[i]);
-      tube.name = $"{i+1}";
+      tube.name = $"{i + 1}";
       tube.GetComponent<MeshRenderer>().material.color = colors[i];
       tube.GetComponentInChildren<TextMeshPro>().text = names[i];
 
@@ -24,11 +25,11 @@ public class TubeSpawner : MonoBehaviour
     }
   }
 
-  public void DestroyTubes()
+  public void DisableTubes()
   {
     foreach (GameObject tube in tubes)
     {
-      Destroy(tube);
+      tube.GetComponent<XRGrabInteractable>().enabled = false;
     }
   }
 }
