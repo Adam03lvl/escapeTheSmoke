@@ -32,6 +32,21 @@ TagManager:
   - QDSUITextInputField
   - SamplesInfoPanel
   - QDSUIToggleCheckboxRadio
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 0
+  - Artificial Flavors
+  - Glycerine
+  - Acetaldehyde
+  - Propyleenglycol
+  - Nicotine
   layers:
   - Default
   - TransparentFX
@@ -44,6 +59,9 @@ TagManager:
   - poster
   - wheel
   - 'initial number '
+  - number
+  - slot
+  - arm
   - 
   - 
   - 
@@ -60,11 +78,8 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - OVROverlayCanvas Rendering
+  - OVROverlayCanvas Rendering
   m_SortingLayers:
   - name: Default
     uniqueID: 0

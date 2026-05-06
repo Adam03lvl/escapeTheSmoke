@@ -84,6 +84,7 @@ MonoBehaviour:
   m_Name: MetaHandTrackingAim Android
   m_EditorClassIdentifier: Unity.XR.Hands::UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Meta Hand Tracking Aim
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metahandtrackingaim
@@ -474,6 +475,7 @@ MonoBehaviour:
   m_Name: HandTracking Standalone
   m_EditorClassIdentifier: Unity.XR.Hands::UnityEngine.XR.Hands.OpenXR.HandTracking
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Hand Tracking Subsystem
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.handtracking
@@ -483,6 +485,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  m_ShouldBeRunning: 0
 --- !u!114 &-4244190169374261804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -892,7 +895,6 @@ MonoBehaviour:
   - {fileID: 7777904792722431872}
   - {fileID: -183110460257251723}
   - {fileID: -4923355681295242639}
-  - {fileID: -8640636904296309229}
   - {fileID: -9164633184490595274}
   - {fileID: 4025530794591540219}
   - {fileID: -4793901863398187694}
@@ -908,7 +910,6 @@ MonoBehaviour:
   - {fileID: -795048403412420806}
   - {fileID: -1415388930763818171}
   - {fileID: -3324870114889794628}
-  - {fileID: 8553154272624794244}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -1004,6 +1005,7 @@ MonoBehaviour:
   m_Name: MetaHandTrackingAim Standalone
   m_EditorClassIdentifier: Unity.XR.Hands::UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Meta Hand Tracking Aim
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metahandtrackingaim
@@ -1180,7 +1182,6 @@ MonoBehaviour:
   - {fileID: 963982634362454216}
   - {fileID: -7086198115802390455}
   - {fileID: 8328614009138960921}
-  - {fileID: 2936966122979182730}
   - {fileID: -4583852731462902597}
   - {fileID: 7676929477183722}
   - {fileID: -1125914900257330112}
@@ -1195,7 +1196,6 @@ MonoBehaviour:
   - {fileID: -5393274332301142759}
   - {fileID: 2420856206647461125}
   - {fileID: 4235862496582586797}
-  - {fileID: -4493416027015114981}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -1416,6 +1416,7 @@ MonoBehaviour:
   m_Name: HandTracking Android
   m_EditorClassIdentifier: Unity.XR.Hands::UnityEngine.XR.Hands.OpenXR.HandTracking
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Hand Tracking Subsystem
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.handtracking
@@ -1425,3 +1426,4 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  m_ShouldBeRunning: 0

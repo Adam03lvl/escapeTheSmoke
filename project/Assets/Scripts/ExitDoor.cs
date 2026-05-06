@@ -1,42 +1,74 @@
 using UnityEngine;
 
-public class ExitDoor : MonoBehaviour
+namespace ETS
 {
-
-  public Transform heartSolution;
-  public Transform brainSolution;
-  public Transform lungsSolution;
-
-  public Transform heightCheck;
-
-  public Material right;
-  public Material wrong;
-  public MeshRenderer verifier;
-
-  private float heartY;
-  private float brainY;
-  private float lungsY;
-  private float height;
-
-  void Start()
+  public class ExitDoor : MonoBehaviour
   {
-    verifier.material = wrong;
-  }
+    public GameObject wheelsParent;
+    public float rotationDuration = 1f;
 
-  void Update()
-  {
-    heartY = heartSolution.position.y;
-    brainY = brainSolution.position.y;
-    lungsY = lungsSolution.position.y;
-    height = heightCheck.position.y;
+    private WheelSelection[] wheels;
+    private Quaternion _startRotation;
+    private Quaternion _targetRotation;
+    private float _elapsedTime = 0f;
+    private bool _isRotating = false;
 
-    verifier.material = check() ? right : wrong;
-  }
 
-  private bool check()
-  {
-    return heartY > height
-      && brainY > height
-      && lungsY > height;
+    public bool isEnabled { get; private set; } = false;
+    public bool solved { get; private set; } = false;
+
+    void Awake()
+    {
+      wheels = wheelsParent.GetComponentsInChildren<WheelSelection>();
+      wheelsParent.SetActive(false);
+
+      _startRotation = transform.rotation;
+      _targetRotation = Quaternion.Euler(0, 90f, 0);
+    }
+
+    void Update()
+    {
+      if (!isEnabled || solved)
+        return;
+
+      foreach (WheelSelection wheel in wheels)
+      {
+        if (!wheel.IsCorrect)
+          return;
+      }
+
+      if (!_isRotating)
+        OpenDoor();
+
+      solved = true;
+    }
+
+    public void enable()
+    {
+      isEnabled = true;
+      wheelsParent.SetActive(true);
+    }
+
+
+    private void OpenDoor()
+    {
+      _isRotating = true;
+      _elapsedTime = 0f;
+      StartCoroutine(RotateDoor());
+    }
+
+    private System.Collections.IEnumerator RotateDoor()
+    {
+      while (_elapsedTime < rotationDuration)
+      {
+        _elapsedTime += Time.deltaTime;
+        float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_elapsedTime / rotationDuration));
+        transform.rotation = Quaternion.Lerp(_startRotation, _targetRotation, t);
+        yield return null;
+      }
+
+      transform.rotation = _targetRotation;
+      _isRotating = false;
+    }
   }
 }

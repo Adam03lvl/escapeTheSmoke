@@ -10,6 +10,9 @@ public class MechanicalArm : MonoBehaviour
   public GameObject selectorBox;
   public Color hint;
 
+  public bool canGrabTube = false;
+  public bool isGrabbingTube = false;
+
   private Vector3 movement = Vector3.zero;
 
   void Update()
@@ -21,6 +24,12 @@ public class MechanicalArm : MonoBehaviour
     movement = new Vector3(angleRz, angleLz, angleRx) * 0.01f;
 
     transform.position += movement * speed * Time.deltaTime;
+
+    transform.position = new Vector3(
+      transform.position.x,
+      transform.position.y,
+      Mathf.Min(transform.position.z, -2.3f)
+    );
   }
 
   private float GetSignedAngle(float angle)
@@ -34,30 +43,16 @@ public class MechanicalArm : MonoBehaviour
 
   private void OnTriggerEnter(Collider other)
   {
-    hint.a = .5f;
+    hint.a = 0.5f;
     selectorBox.GetComponent<MeshRenderer>().material.color = hint;
-  }
-
-  private void OnTriggerStay(Collider other)
-  {
-    if (XRInput.Instance.GetLeftTrigger() || XRInput.Instance.GetRightTrigger())
-    {
-      hint.a = 0f;
-      selectorBox.GetComponent<MeshRenderer>().material.color = hint;
-      other.attachedRigidbody.useGravity = false;
-      other.transform.position = selectorBox.transform.position + Vector3.down * .1f;
-    }
-    else
-    {
-      hint.a = 0.5f;
-      selectorBox.GetComponent<MeshRenderer>().material.color = hint;
-      other.attachedRigidbody.useGravity = true;
-    }
+    other.attachedRigidbody.useGravity = false;
+    canGrabTube = true;
   }
 
   private void OnTriggerExit(Collider other)
   {
     hint.a = 0f;
     selectorBox.GetComponent<MeshRenderer>().material.color = hint;
+    canGrabTube = false;
   }
 }

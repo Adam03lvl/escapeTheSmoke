@@ -1,32 +1,46 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
-public class InstructionManager : MonoBehaviour
+namespace ETS
 {
-  public static InstructionManager Instance { get; private set; }
-
-  public List<GameObject> instructions = new List<GameObject>();
-  private int currentInstruction = 0;
-
-  private void Awake()
+  public class InstructionManager : Singleton<InstructionManager>
   {
-    if(Instance != null && Instance != this)
+    public List<GameObject> extractionInstructions = new List<GameObject>();
+    public List<GameObject> computerInstructions = new List<GameObject>();
+
+    private int exIndex = 0;
+    private int ccIndex = 0;
+
+    protected override void OnAwake()
     {
-      Destroy(this);
+      base.OnAwake();
+      foreach (GameObject inst in extractionInstructions)
+        inst.SetActive(false);
+      foreach (GameObject inst in computerInstructions)
+        inst.SetActive(false);
     }
-    else
+    public void InitComputer()
     {
-      Instance = this;
+      computerInstructions[ccIndex].SetActive(true);
     }
 
-    instructions[currentInstruction].SetActive(true);
-  }
+    public void InitExtraction()
+    {
+      extractionInstructions[exIndex].SetActive(true);
+    }
 
-  public void NextInstruction()
-  {
-    instructions[currentInstruction].SetActive(false);
-    currentInstruction++;
-    instructions[currentInstruction].SetActive(true);
-  }
+    public void NextExtractionInstruction()
+    {
+      extractionInstructions[exIndex].SetActive(false);
+      exIndex++;
+      extractionInstructions[exIndex].SetActive(true);
+    }
 
+    public void NextComputerInstruction()
+    {
+      computerInstructions[ccIndex].SetActive(false);
+      ccIndex++;
+      computerInstructions[ccIndex].SetActive(true);
+    }
+  }
 }

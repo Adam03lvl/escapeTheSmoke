@@ -86,7 +86,7 @@ Shader "Custom/lung"
               IN.normalWS, IN.viewDir, 
               half4(.5, .5, .5, 1.0), .5);
             half3 diffuse = LightingLambert(light.color, light.direction, IN.normalWS);
-            totalLighting += (.1*diffuse + .1*specular) * light.shadowAttenuation;
+            totalLighting += (.1*diffuse + .1*specular) * light.distanceAttenuation * light.shadowAttenuation;
 
             half4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
             return half4(totalLighting * texColor.rgb, texColor.a);
