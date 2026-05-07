@@ -14,6 +14,7 @@ upm-ci.log
 
 # User's project-specific settings implemented using Settings Manager
 /project/ProjectSettings/Packages
+/project/UserSettings/
 
 .vs/
 
