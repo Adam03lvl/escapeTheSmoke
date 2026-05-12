@@ -34,8 +34,8 @@ Shader "Custom/Liquid"
                 float4 _GlassColor;
                 float  _FillAmount;
                 float  _SurfaceFoam;
-                float4 _BoundsMin;   // set from C# — world-space bottom of container
-                float4 _BoundsMax;   // set from C# — world-space top of container
+                float4 _BoundsMin;
+                float4 _BoundsMax;
             CBUFFER_END
 
             struct Attributes { float4 posOS : POSITION; };

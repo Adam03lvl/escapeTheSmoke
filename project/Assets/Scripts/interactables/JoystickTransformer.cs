@@ -1,7 +1,7 @@
 using Oculus.Interaction;
 using UnityEngine;
 
-namespace ETS.Interactables
+namespace ETS
 {
   public class JoystickTransformer : MonoBehaviour, ITransformer
   {

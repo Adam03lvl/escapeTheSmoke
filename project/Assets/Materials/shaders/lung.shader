@@ -12,7 +12,7 @@ Shader "Custom/lung"
           "RenderType" = "Opaque" 
           "RenderPipeline" = "UniversalPipeline" 
         }
-
+        
         Pass
         {
 
