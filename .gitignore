@@ -14,7 +14,6 @@ upm-ci.log
 
 # User's project-specific settings implemented using Settings Manager
 /project/ProjectSettings/Packages
-/project/UserSettings/
 
 .vs/
 
@@ -33,7 +32,7 @@ upm-ci.log
 # Project/user-specific settings using Settings Manager
 /ProjectSettings/Packages/
 # UserSettings introduced in 2020.1
-/UserSettings/
+/project/UserSettings/
 
 # Uncomment this line if you wish to ignore the asset store tools plugin
 /[Aa]ssets/AssetStoreTools*
