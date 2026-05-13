@@ -40,12 +40,12 @@ namespace ETS
       if (IsForwardFixed)
       {
         _grabbable.Transform.rotation =
-            Quaternion.LookRotation(FixedForward, clampedUp);
+          Quaternion.LookRotation(FixedForward, clampedUp);
       }
       else
       {
         _grabbable.Transform.rotation *=
-            Quaternion.FromToRotation(_grabbable.Transform.up, clampedUp);
+          Quaternion.FromToRotation(_grabbable.Transform.up, clampedUp);
       }
     }
 
@@ -53,8 +53,8 @@ namespace ETS
     {
       _grabbable.Transform.position = _initPosition;
       _grabbable.Transform.rotation = IsForwardFixed
-          ? Quaternion.Euler(0f, 90f, 0f)
-          : Quaternion.Euler(0f, 0f, 0f);
+        ? Quaternion.Euler(0f, 90f, 0f)
+        : Quaternion.Euler(0f, 0f, 0f);
     }
 
     private Vector3 ClampDirectionToCone(Vector3 direction)
