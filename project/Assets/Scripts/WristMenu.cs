@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems; // REQUIRED to manually control button selection
+using UnityEngine.EventSystems; // needed to manually control button selection
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -100,11 +100,8 @@ public class WristMenu : MonoBehaviour
             joystickReset = true;
         }
 
-        // Pressing "A" (PrimaryButtonOne) or Index Trigger to click the highlighted option
-        if (
-            OVRInput.GetDown(OVRInput.Button.One)
-            || OVRInput.GetDown(OVRInput.Button.PrimaryIndexTrigger)
-        )
+        // Pressing X
+        if (OVRInput.GetDown(OVRInput.RawButton.X))
         {
             ExecuteSelectedButton();
         }
@@ -157,7 +154,7 @@ public class WristMenu : MonoBehaviour
 
     public void ResetGame()
     {
-        Time.timeScale = 1f; // CRUCIAL: Unfreeze time so the Coroutine can actually run!
+        Time.timeScale = 1f; // Unfreeze time so fading animation can run
         StartCoroutine(FadeAndReload());
     }
 
