@@ -1265,6 +1265,14 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 8457
       objectReference: {fileID: 0}
+    - target: {fileID: 1745390943866707127, guid: 229afd4b012f71f4eb699705a24b5261, type: 3}
+      propertyPath: FixedForward.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745390943866707127, guid: 229afd4b012f71f4eb699705a24b5261, type: 3}
+      propertyPath: FixedForward.z
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1748392421723554578, guid: 229afd4b012f71f4eb699705a24b5261, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -11601,7 +11609,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRMenuController
   menuPanel: {fileID: 690227078}
-  fadeDuration: 1
 --- !u!43 &2047677874
 Mesh:
   m_ObjectHideFlags: 0
