@@ -11600,27 +11600,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5ed072051dacd0981e1eabc774db96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRMenuController
-  menuPanel: {fileID: 0}
-  menuButtonAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Menu Button
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 3db18035-561b-41a8-99a1-271b503b46a1
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: a48aa74c-d470-4be2-8ecf-665cb8a0632b
-        m_Path: <XRController>{LeftHand}/menuButton
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Menu Button
-        m_Flags: 0
-      m_Flags: 0
-    m_Reference: {fileID: 0}
+  menuPanel: {fileID: 690227078}
+  fadeDuration: 1
 --- !u!43 &2047677874
 Mesh:
   m_ObjectHideFlags: 0
