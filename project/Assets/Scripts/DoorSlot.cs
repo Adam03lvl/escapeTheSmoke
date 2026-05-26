@@ -30,11 +30,22 @@ namespace ETS
 
         protected override bool CheckIfCorrect(GameObject obj)
         {
-            // Read color from the object's MeshRenderer
+            // get meshRenderer directly from the object that entered the slot
             if (obj.TryGetComponent<MeshRenderer>(out var renderer))
             {
-                Color objColor = renderer.sharedMaterial.color;
-                return ColorsMatch(objColor, correctColor);
+                // check that this specific vape has a 3rd material slot just in case (vape prefab has 3 materials)
+                if (renderer.sharedMaterials.Length > 2)
+                {
+                    // read color using sharedMaterials
+                    Color vapeColor = renderer.sharedMaterials[2].color;
+                    return ColorsMatch(vapeColor, correctColor);
+                }
+                else
+                {
+                    Debug.LogWarning(
+                        $"{obj.name} entered the slot but doesn't have a 3rd material slot (Index 2)!"
+                    );
+                }
             }
             return false;
         }
