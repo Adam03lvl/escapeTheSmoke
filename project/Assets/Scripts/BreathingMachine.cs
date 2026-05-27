@@ -39,7 +39,7 @@ namespace ETS
 
     public void GrabTube()
     {
-      if (!arm.canGrabTube || solved)
+      if (!arm.canGrab || solved)
         return;
 
       startSlot.isDisabled = true;
