@@ -12,6 +12,12 @@ namespace ETS
     private bool isGrabbing = false;
     private GameObject item => arm.item;
 
+    void Awake()
+    {
+      grabButton.SetActive(true);
+      releaseButton.SetActive(false);
+    }
+
     private void Update()
     {
       if (isGrabbing)
