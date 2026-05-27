@@ -3,8 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class StartMenu : MonoBehaviour
 {
-  public void StartButton()
-  {
-    SceneManager.LoadScene("Main Scene", LoadSceneMode.Single);
-  }
+    public string chosenScene;
+
+    public void StartButton()
+    {
+        SceneManager.LoadScene(chosenScene, LoadSceneMode.Single);
+    }
 }
