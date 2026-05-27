@@ -8,39 +8,50 @@ namespace ETS
         private MeshRenderer _meshRenderer;
         private MaterialPropertyBlock _propBlock;
 
-        // Internal float variables for the 3 color channels
-        private float _redValue;
-        private float _greenValue;
-        private float _blueValue;
+        // Internal float variables for the 4 color channels (cmyk)
+        private float _cyanValue;
+        private float _magentaValue;
+        private float _yellowValue;
+        private float _keyValue; //black
 
-        [Header("Vape Color Channels")]
+        [Header("Vape Color Channels (CMYK)")]
         // Modifying these values from any script automatically updates the 3rd material instantly
-        public float RedValue
+        public float CyanValue
         {
-            get => _redValue;
+            get => _cyanValue;
             set
             {
-                _redValue = Mathf.Clamp01(value); // Keeps math safely between 0.0 and 1.0
+                _cyanValue = Mathf.Clamp01(value); // Keeps math safely between 0.0 and 1.0
                 UpdateVapeColor();
             }
         }
 
-        public float GreenValue
+        public float MagentaValue
         {
-            get => _greenValue;
+            get => _magentaValue;
             set
             {
-                _greenValue = Mathf.Clamp01(value);
+                _magentaValue = Mathf.Clamp01(value);
                 UpdateVapeColor();
             }
         }
 
-        public float BlueValue
+        public float YellowValue
         {
-            get => _blueValue;
+            get => _yellowValue;
             set
             {
-                _blueValue = Mathf.Clamp01(value);
+                _yellowValue = Mathf.Clamp01(value);
+                UpdateVapeColor();
+            }
+        }
+
+        public float KeyValue
+        {
+            get => _keyValue;
+            set
+            {
+                _keyValue = Mathf.Clamp01(value);
                 UpdateVapeColor();
             }
         }
@@ -50,9 +61,10 @@ namespace ETS
             _meshRenderer = GetComponent<MeshRenderer>();
             _propBlock = new MaterialPropertyBlock();
 
-            RedValue = 1f;
-            GreenValue = 0f;
-            BlueValue = 1f;
+            CyanValue = 1f;
+            MagentaValue = 0f;
+            YellowValue = 1f;
+            KeyValue = 0f;
 
             // Set an initial starting color based on default values
             UpdateVapeColor();
@@ -64,17 +76,23 @@ namespace ETS
             if (_meshRenderer == null || _meshRenderer.sharedMaterials.Length <= 2)
                 return;
 
-            // 1. Combine the 3 independent values into a single RGBA Color structure
-            Color newColor = new Color(_redValue, _greenValue, _blueValue, 1f);
-
-            // 2. Fetch the current property configuration explicitly for Element 2 (Index 2)
+            // Convert CMYK to RGB
+            Color rgbColor = CMYKToRGB(_cyanValue, _magentaValue, _yellowValue, _keyValue);
+            // Fetch the current property configuration explicitly for Element 2 (Index 2)
             _meshRenderer.GetPropertyBlock(_propBlock, 2);
-
-            // 3. Inject the color data into the property block without modifying the master asset file
-            _propBlock.SetColor("_BaseColor", newColor); // Note: Change to "_Color" if using legacy standard shaders instead of URP
-
-            // 4. Push the changes back to the graphics renderer for Element 2
+            // Inject the color data into the property block without modifying the master asset file
+            _propBlock.SetColor("_BaseColor", rgbColor);
+            // Push the changes back to the graphics renderer for Element 2
             _meshRenderer.SetPropertyBlock(_propBlock, 2);
+        }
+
+        /// Converts CMYK (0-1 range) to RGB (0-1 range)
+        private Color CMYKToRGB(float cyan, float magenta, float yellow, float key)
+        {
+            float r = (1f - cyan) * (1f - key);
+            float g = (1f - magenta) * (1f - key);
+            float b = (1f - yellow) * (1f - key);
+            return new Color(r, g, b, 1f);
         }
     }
 }
