@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3582039706111569359}
   - component: {fileID: 8164165320722771139}
   - component: {fileID: 7685771624389513994}
+  - component: {fileID: 1165539564141663489}
   m_Layer: 15
   m_Name: Vape
   m_TagString: Untagged
@@ -169,6 +170,18 @@ MonoBehaviour:
   _kinematicWhileSelected: 1
   _throwWhenUnselected: 1
   _forceKinematicDisabled: 0
+--- !u!114 &1165539564141663489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410348197641075526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e476358a4317e8849a494b3cf41d806d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ETS.Vape
 --- !u!1 &3087672888646663765
 GameObject:
   m_ObjectHideFlags: 0
