@@ -48,27 +48,16 @@ namespace ETS
 
         protected override bool CheckIfCorrect(GameObject obj)
         {
-            // get meshRenderer directly from the object that entered the slot
-            if (obj.TryGetComponent<MeshRenderer>(out var renderer))
+            // Get the Vape component directly
+            if (obj.TryGetComponent<Vape>(out var vape))
             {
-                // check that this specific vape has a 3rd material slot just in case (vape prefab has 3 materials)
-                if (renderer.sharedMaterials.Length > 2)
-                {
-                    // Create an empty property block instance to read instance-specific render states
-                    MaterialPropertyBlock block = new MaterialPropertyBlock();
-                    // Extract data specifically assigned to Element 2 (the 3rd slot)
-                    renderer.GetPropertyBlock(block, 2);
-                    // Read the real-time calculated color modified by your Vape properties on the fly
-                    Color vapeColor = block.GetColor("_BaseColor"); // Use "_Color" if using legacy built-in shaders instead of URP
-                    return ColorsMatch(vapeColor, correctColor);
-                }
-                else
-                {
-                    Debug.LogWarning(
-                        $"{obj.name} entered the slot but doesn't have a 3rd material slot (Index 2)!"
-                    );
-                }
+                // Compare the vape's RGB values directly to the correctColor
+                Color vapeColor = new Color(vape.RedValue, vape.GreenValue, vape.BlueValue, 1f);
+                bool matches = ColorsMatch(vapeColor, correctColor);
+                return matches;
             }
+
+            Debug.LogWarning($"{obj.name} doesn't have a Vape component!");
             return false;
         }
 
@@ -82,7 +71,7 @@ namespace ETS
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
-            // Tell the manager to check if all three slots are now full
+
             if (_manager != null)
             {
                 _manager.CheckAllSlots();
