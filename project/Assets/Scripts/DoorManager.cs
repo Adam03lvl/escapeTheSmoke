@@ -23,7 +23,7 @@ namespace ETS
             // 1. Ensure all slots are physically occupied
             foreach (var slot in doorSlots)
             {
-                if (!slot.IsFull)
+                if (slot == null || !slot.IsFull)
                     return; // Stop checking; someone is still holding or missing a vape
             }
 

@@ -16,8 +16,6 @@ public class SolveDoor : MonoBehaviour
         // Set up the start and end angles relative to the door itself
         _startRotation = transform.localRotation;
         _targetRotation = _startRotation * Quaternion.Euler(openRotationAngle);
-
-        OpenDoor();
     }
 
     public void OpenDoor()

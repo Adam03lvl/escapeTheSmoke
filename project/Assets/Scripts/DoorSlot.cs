@@ -28,6 +28,24 @@ namespace ETS
             }
         }
 
+        protected override void OnTriggerStay(Collider other)
+        {
+            if (IsFull)
+                return;
+
+            // Check if it's a vape object
+            if (!other.TryGetComponent<Vape>(out _))
+                return;
+
+            // Check if the vape is still being grabbed
+            var grabbable = other.GetComponent<Oculus.Interaction.Grabbable>();
+            if (grabbable != null && grabbable.SelectingPointsCount > 0)
+                return; // Still being held, don't snap yet
+
+            // If we get here, the vape is in the trigger and NOT being held
+            SnapObject(other.gameObject);
+        }
+
         protected override bool CheckIfCorrect(GameObject obj)
         {
             // get meshRenderer directly from the object that entered the slot
@@ -36,8 +54,12 @@ namespace ETS
                 // check that this specific vape has a 3rd material slot just in case (vape prefab has 3 materials)
                 if (renderer.sharedMaterials.Length > 2)
                 {
-                    // read color using sharedMaterials
-                    Color vapeColor = renderer.sharedMaterials[2].color;
+                    // Create an empty property block instance to read instance-specific render states
+                    MaterialPropertyBlock block = new MaterialPropertyBlock();
+                    // Extract data specifically assigned to Element 2 (the 3rd slot)
+                    renderer.GetPropertyBlock(block, 2);
+                    // Read the real-time calculated color modified by your Vape properties on the fly
+                    Color vapeColor = block.GetColor("_BaseColor"); // Use "_Color" if using legacy built-in shaders instead of URP
                     return ColorsMatch(vapeColor, correctColor);
                 }
                 else
@@ -53,13 +75,13 @@ namespace ETS
         protected override void SnapObject(GameObject obj)
         {
             base.SnapObject(obj);
-
             // Turn off physics while snapped so it doesn't drift or glitch
             if (obj.TryGetComponent<Rigidbody>(out var rb))
             {
                 rb.isKinematic = true;
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
             }
-
             // Tell the manager to check if all three slots are now full
             if (_manager != null)
             {
@@ -71,15 +93,12 @@ namespace ETS
         {
             if (!IsFull || CurrentObject == null)
                 return;
-
             GameObject vapeToEject = CurrentObject;
             ClearSlot(); // Clears base references cleanly
-
             // Re-enable physics and apply physical launch force
             if (vapeToEject.TryGetComponent<Rigidbody>(out var rb))
             {
                 rb.isKinematic = false;
-
                 // Transform local direction vector to world space relative to the slot orientation
                 Vector3 worldForce = transform.TransformDirection(ejectForceDirection.normalized);
                 rb.AddForce(worldForce * ejectForceStrength, ForceMode.Impulse);
