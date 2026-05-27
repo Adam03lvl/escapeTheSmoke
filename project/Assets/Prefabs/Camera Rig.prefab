@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5398308789581570224}
   - component: {fileID: 4947320400510331307}
   - component: {fileID: 2966386777324399099}
-  - component: {fileID: 3977870003084486541}
   m_Layer: 0
   m_Name: Camera Rig
   m_TagString: Untagged
@@ -51,7 +50,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 1f7f5c9f-c0b2-419b-bbbf-288830610c82
+  instanceId: b4ef1606-3c32-47fe-be70-429b923e7fed
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -182,22 +181,6 @@ MonoBehaviour:
   - <Keyboard>/leftAlt
   - <Keyboard>/rightAlt
   - <Keyboard>/f2
---- !u!114 &3977870003084486541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 156829247334856900}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df8e1d778abf442e4bec449c360e9e1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Oculus.VR::OVRScreenFade
-  fadeTime: 2
-  fadeColor: {r: 0.01, g: 0.01, b: 0.01, a: 1}
-  fadeOnStart: 0
-  renderQueue: 5000
 --- !u!1 &341381642305171242
 GameObject:
   m_ObjectHideFlags: 0
@@ -2323,7 +2306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: 81f55626-5fad-45e9-a1df-184f330da7ba
-  instanceId: d8fa2176-ef47-482b-aafe-0be799e3853a
+  instanceId: a191d89c-5c11-4f0c-ba6f-7ad11780f49a
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 2063f481-1b63-4eda-9ee8-a00df98536bc
