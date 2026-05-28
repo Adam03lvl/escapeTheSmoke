@@ -99,7 +99,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9174428233119141097}
-  - component: {fileID: 4407166939514846852}
   m_Layer: 0
   m_Name: door_old_metal
   m_TagString: Untagged
@@ -124,25 +123,6 @@ Transform:
   - {fileID: 3895172778579966411}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
---- !u!114 &4407166939514846852
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 617185598472599587}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b82de0394c28a79d386ae11d81f4bef6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorManager
-  doorSlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  onDoorUnlocked:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &2379200786841405857
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,7 +134,7 @@ GameObject:
   - component: {fileID: 8849654847909566277}
   - component: {fileID: 6882593178772350551}
   - component: {fileID: 3078746869478424922}
-  - component: {fileID: 7296940712842092177}
+  - component: {fileID: 1072922018710016718}
   m_Layer: 0
   m_Name: door_2
   m_TagString: Untagged
@@ -237,7 +217,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7296940712842092177
+--- !u!114 &1072922018710016718
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -246,9 +226,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 2379200786841405857}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c49e7022994c153ab2f59c44b19bd79, type: 3}
+  m_Script: {fileID: 11500000, guid: b82de0394c28a79d386ae11d81f4bef6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SolveDoor
+  m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorManager
+  doorSlots:
+  - {fileID: 7544751490348508925}
+  - {fileID: 4568272855083207368}
+  - {fileID: 8541387441998360381}
+  onDoorUnlocked:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1072922018710016718}
+        m_TargetAssemblyTypeName: ETS.DoorManager, Assembly-CSharp
+        m_MethodName: OpenDoor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   rotationDuration: 4
   openRotationAngle: {x: 0, y: 90, z: 0}
 --- !u!1001 &4612103269892811608
@@ -315,6 +314,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vape Slot 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4739591484584997319, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 6972
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999889720300537764, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1187
+      objectReference: {fileID: 0}
+    - target: {fileID: 7191578639872349281, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 795
+      objectReference: {fileID: 0}
+    - target: {fileID: 9025896657182928931, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1252
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7990026272620291831, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
     m_RemovedGameObjects: []
@@ -342,9 +357,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorSlot
   snapTransform: {fileID: 9082509417955081024}
-  correctColor: {r: 0, g: 0, b: 0, a: 0}
+  correctCyan: 0
+  correctMagenta: 0
+  correctYellow: 0
+  correctKey: 0
   ejectForceDirection: {x: 0, y: 1, z: 0}
-  ejectForceStrength: 5
+  ejectForceStrength: 2.5
+  ejectCooldown: 1.5
 --- !u!4 &7804470720389018827 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3192620825959833491, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
@@ -419,8 +438,23 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vape Slot 2
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7990026272620291831, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+    - target: {fileID: 4739591484584997319, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 6972
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999889720300537764, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1187
+      objectReference: {fileID: 0}
+    - target: {fileID: 7191578639872349281, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 795
+      objectReference: {fileID: 0}
+    - target: {fileID: 9025896657182928931, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1252
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -428,6 +462,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4568272855083207368}
   m_SourcePrefab: {fileID: 100100000, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+--- !u!4 &1515273252035001468 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6637238721292065080, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+  m_PrefabInstance: {fileID: 5267911447444628804}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5859843707101996544 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1749992890340852548, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
@@ -445,18 +484,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea9d859a6d7c9136383a295a700037ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorSlot
-  snapTransform: {fileID: 8579802318245754204}
-  correctColor: {r: 0, g: 0, b: 0, a: 0}
+  snapTransform: {fileID: 1515273252035001468}
+  correctCyan: 0
+  correctMagenta: 0
+  correctYellow: 0
+  correctKey: 0
   ejectForceDirection: {x: 0, y: 1, z: 0}
-  ejectForceStrength: 5
+  ejectForceStrength: 2.5
+  ejectCooldown: 1.5
 --- !u!4 &7301766787152952023 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3192620825959833491, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
-  m_PrefabInstance: {fileID: 5267911447444628804}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8579802318245754204 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4470655291905200152, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
   m_PrefabInstance: {fileID: 5267911447444628804}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5672252977170611362
@@ -523,6 +561,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vape Slot 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4739591484584997319, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 6972
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999889720300537764, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1187
+      objectReference: {fileID: 0}
+    - target: {fileID: 7191578639872349281, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 795
+      objectReference: {fileID: 0}
+    - target: {fileID: 9025896657182928931, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1252
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7990026272620291831, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
     m_RemovedGameObjects: []
@@ -532,6 +586,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8541387441998360381}
   m_SourcePrefab: {fileID: 100100000, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+--- !u!4 &1345399210726598042 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6637238721292065080, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+  m_PrefabInstance: {fileID: 5672252977170611362}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6268691018298572774 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1749992890340852548, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
@@ -549,17 +608,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea9d859a6d7c9136383a295a700037ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorSlot
-  snapTransform: {fileID: 8123668314776743098}
-  correctColor: {r: 0, g: 0, b: 0, a: 0}
+  snapTransform: {fileID: 1345399210726598042}
+  correctCyan: 0
+  correctMagenta: 0
+  correctYellow: 0
+  correctKey: 0
   ejectForceDirection: {x: 0, y: 1, z: 0}
-  ejectForceStrength: 5
+  ejectForceStrength: 2.5
+  ejectCooldown: 1.5
 --- !u!4 &7131893931280589617 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3192620825959833491, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
-  m_PrefabInstance: {fileID: 5672252977170611362}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8123668314776743098 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4470655291905200152, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
   m_PrefabInstance: {fileID: 5672252977170611362}
   m_PrefabAsset: {fileID: 0}

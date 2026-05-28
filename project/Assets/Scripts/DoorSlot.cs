@@ -26,6 +26,12 @@ namespace ETS
         private float ejectForceStrength = 5f;
         private DoorManager _manager;
 
+        [Tooltip("Time in seconds the slot ignores new objects after an ejection.")]
+        [SerializeField]
+        private float ejectCooldown = 1.5f;
+
+        private float _cooldownTimer = 0f; // Track remaining cooldown time
+
         private void Start()
         {
             _manager = GetComponentInParent<DoorManager>();
@@ -37,9 +43,20 @@ namespace ETS
             }
         }
 
+        private void Update()
+        {
+            // Optimized cooldown tracking
+            if (_cooldownTimer > 0f)
+            {
+                _cooldownTimer -= Time.deltaTime;
+                if (_cooldownTimer < 0f)
+                    _cooldownTimer = 0f;
+            }
+        }
+
         protected override void OnTriggerStay(Collider other)
         {
-            if (IsFull)
+            if (IsFull || _cooldownTimer > 0)
                 return;
             // Check if it's a vape object
             if (!other.TryGetComponent<Vape>(out _))
@@ -90,20 +107,30 @@ namespace ETS
             }
         }
 
+        [ContextMenu("Debug: Eject This Vape")]
         public void EjectVape()
         {
             if (!IsFull || CurrentObject == null)
+            {
                 return;
+            }
+
             GameObject vapeToEject = CurrentObject;
-            ClearSlot(); // Clears base references cleanly
-            // Re-enable physics and apply physical launch force
+
+            // Re-enable physics and apply physical launch force first before clearing the slot
             if (vapeToEject.TryGetComponent<Rigidbody>(out var rb))
             {
                 rb.isKinematic = false;
+
                 // Transform local direction vector to world space relative to the slot orientation
                 Vector3 worldForce = transform.TransformDirection(ejectForceDirection.normalized);
+
                 rb.AddForce(worldForce * ejectForceStrength, ForceMode.Impulse);
             }
+
+            ClearSlot(); // Clears base references cleanly AFTER force is applied
+
+            _cooldownTimer = ejectCooldown;
         }
 
         private bool CMYKMatches(

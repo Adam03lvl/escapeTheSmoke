@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 8842901913405973353}
   - component: {fileID: 1696272466436161034}
   - component: {fileID: 1463929572672922104}
-  - component: {fileID: 7990026272620291831}
+  - component: {fileID: 1458232876558393673}
   m_Layer: 14
   m_Name: Slot
   m_TagString: Untagged
@@ -689,7 +689,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.21359372, y: 0.09995082, z: 0.21955425}
   m_Center: {x: 0.009774983, y: 0.04997544, z: -0.021990389}
---- !u!114 &7990026272620291831
+--- !u!114 &1458232876558393673
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -698,11 +698,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 1749992890340852548}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6031b73a1f5033a40abd5b994fc76166, type: 3}
+  m_Script: {fileID: 11500000, guid: ea9d859a6d7c9136383a295a700037ef, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  isFull: 0
-  vape: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorSlot
+  snapTransform: {fileID: 6637238721292065080}
+  correctCyan: 0
+  correctMagenta: 0
+  correctYellow: 0
+  correctKey: 0
+  ejectForceDirection: {x: 0, y: 1, z: -1}
+  ejectForceStrength: 5
+  ejectCooldown: 1.5
 --- !u!1 &3586197071125759166
 GameObject:
   m_ObjectHideFlags: 0
