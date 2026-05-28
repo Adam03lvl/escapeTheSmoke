@@ -7,12 +7,15 @@ public class WristMenu : MonoBehaviour
     [SerializeField]
     private GameObject menuPanel;
 
+    public GameObject canvasInteraction;
+
     private void Start()
     {
         // Start with the visual menu closed, but the script stays awake
         if (menuPanel != null)
         {
             menuPanel.SetActive(false);
+            canvasInteraction.SetActive(false);
         }
     }
 
@@ -41,6 +44,7 @@ public class WristMenu : MonoBehaviour
 
         bool isActive = menuPanel.activeSelf;
         menuPanel.SetActive(!isActive);
+        canvasInteraction.SetActive(!isActive);
 
         // Freeze game time when open, unfreeze when closed
         Time.timeScale = isActive ? 1f : 0f;
@@ -57,6 +61,7 @@ public class WristMenu : MonoBehaviour
         if (menuPanel != null)
         {
             menuPanel.SetActive(false);
+            canvasInteraction.SetActive(false);
         }
         Time.timeScale = 1f;
     }
@@ -65,6 +70,12 @@ public class WristMenu : MonoBehaviour
     {
         Time.timeScale = 1f; // Make sure time scale is normal before loading
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f; // Ensure time scale is normal before loading
+        SceneManager.LoadScene("Main Menu");
     }
 
     public void QuitGame()
