@@ -61,11 +61,6 @@ namespace ETS
             _meshRenderer = GetComponent<MeshRenderer>();
             _propBlock = new MaterialPropertyBlock();
 
-            CyanValue = 1f;
-            MagentaValue = 0f;
-            YellowValue = 1f;
-            KeyValue = 0f;
-
             // Set an initial starting color based on default values
             UpdateVapeColor();
         }
