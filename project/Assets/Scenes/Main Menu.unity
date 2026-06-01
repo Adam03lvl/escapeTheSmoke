@@ -1117,7 +1117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01bb0cf3e3fb88f4bbea41e77723133e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartMenu
-  chosenScene: Shop Scene
+  chosenScene: Shop Story
 --- !u!1 &884071954
 GameObject:
   m_ObjectHideFlags: 0
@@ -1208,7 +1208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8621676138513304145, guid: 907e978335eb0aaa1b171c7f626b33b2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.05835
+      value: 0.058
       objectReference: {fileID: 0}
     - target: {fileID: 8621676138513304145, guid: 907e978335eb0aaa1b171c7f626b33b2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1216,7 +1216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8621676138513304145, guid: 907e978335eb0aaa1b171c7f626b33b2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.396
+      value: -1.487
       objectReference: {fileID: 0}
     - target: {fileID: 8621676138513304145, guid: 907e978335eb0aaa1b171c7f626b33b2, type: 3}
       propertyPath: m_LocalRotation.w
