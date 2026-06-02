@@ -270,6 +270,26 @@ PrefabInstance:
       propertyPath: correctMagenta
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: modelParts.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: 'modelParts.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2357302862872972918}
+    - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: 'modelParts.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5404902540719192184}
+    - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: 'modelParts.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2691492127708431763}
+    - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: 'modelParts.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1386298159439375696}
     - target: {fileID: 3192620825959833491, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_LocalScale.x
       value: 50
@@ -348,6 +368,26 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+--- !u!1 &1386298159439375696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5997780576772916744, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+  m_PrefabInstance: {fileID: 4612103269892811608}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2357302862872972918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6969224809681970478, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+  m_PrefabInstance: {fileID: 4612103269892811608}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2691492127708431763 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7303539696933711563, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+  m_PrefabInstance: {fileID: 4612103269892811608}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5404902540719192184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 793593707043263264, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+  m_PrefabInstance: {fileID: 4612103269892811608}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6070241449502296593 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
@@ -383,6 +423,10 @@ PrefabInstance:
     - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: correctYellow
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1458232876558393673, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
+      propertyPath: modelParts.Array.size
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3192620825959833491, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_LocalScale.x
