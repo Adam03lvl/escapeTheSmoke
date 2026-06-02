@@ -9,7 +9,8 @@ namespace ETS
     private Color hintColor;
 
     public bool isFull = false;
-    public GameObject vape;
+    public GameObject item;
+    public Vape Vape => item ? item.GetComponent<Vape>() : null;
 
     private void Awake()
     {
@@ -37,7 +38,7 @@ namespace ETS
         isFull = true;
         other.transform.position = transform.position;
         other.transform.rotation = transform.rotation;
-        vape = other.gameObject;
+        item = other.gameObject;
       }
     }
   }

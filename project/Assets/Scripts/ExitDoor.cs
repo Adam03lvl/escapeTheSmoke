@@ -49,7 +49,6 @@ namespace ETS
       wheelsParent.SetActive(true);
     }
 
-
     private void OpenDoor()
     {
       _isRotating = true;
