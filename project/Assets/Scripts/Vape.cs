@@ -65,6 +65,16 @@ namespace ETS
             UpdateVapeColor();
         }
 
+        public void SetVapeColor(float cyan, float magenta, float yellow, float key)
+        {
+            CyanValue = cyan;
+            MagentaValue = magenta;
+            YellowValue = yellow;
+            KeyValue = key;
+
+            UpdateVapeColor();
+        }
+
         private void UpdateVapeColor()
         {
             // Safety check: Make sure the mesh actually has a 3rd material slot (Index 2)
