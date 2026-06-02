@@ -702,6 +702,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorSlot
   snapTransform: {fileID: 6637238721292065080}
+  modelParts:
+  - {fileID: 6969224809681970478}
+  - {fileID: 793593707043263264}
+  - {fileID: 7303539696933711563}
   correctCyan: 0
   correctMagenta: 0
   correctYellow: 0

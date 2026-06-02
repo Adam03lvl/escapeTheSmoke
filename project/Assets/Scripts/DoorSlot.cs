@@ -4,6 +4,9 @@ namespace ETS
 {
     public class DoorSlot : BaseSlot
     {
+        [Header("Color changing")]
+        public GameObject[] modelParts;
+
         [Header("Door Slot Settings")]
         [Tooltip("The correct CMYK color required for this specific slot.")]
         [SerializeField]
@@ -41,6 +44,20 @@ namespace ETS
                     $"DoorSlot on {gameObject.name} requires a DoorManager component in its parent hierarchy!"
                 );
             }
+
+            if (modelParts.Length > 0)
+            {
+                foreach (var item in modelParts)
+                {
+                    MeshRenderer _meshRenderer = item.GetComponent<MeshRenderer>();
+                    _meshRenderer.material.color = CMYKToRGB(
+                        correctCyan,
+                        correctMagenta,
+                        correctYellow,
+                        correctKey
+                    );
+                }
+            }
         }
 
         private void Update()
@@ -52,6 +69,15 @@ namespace ETS
                 if (_cooldownTimer < 0f)
                     _cooldownTimer = 0f;
             }
+        }
+
+        /// Converts CMYK (0-1 range) to RGB (0-1 range)
+        private Color CMYKToRGB(float cyan, float magenta, float yellow, float key)
+        {
+            float r = (1f - cyan) * (1f - key);
+            float g = (1f - magenta) * (1f - key);
+            float b = (1f - yellow) * (1f - key);
+            return new Color(r, g, b, 1f);
         }
 
         protected override void OnTriggerStay(Collider other)
