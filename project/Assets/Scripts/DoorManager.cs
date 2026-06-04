@@ -16,6 +16,10 @@ namespace ETS
         [Tooltip("Functions or events to trigger when all three vapes are correct.")]
         public UnityEvent onDoorUnlocked;
 
+        [Header("Failure Events")]
+        [Tooltip("Functions or events to trigger when the combination of vapes is incorrect.")]
+        public UnityEvent onIncorrectVapes;
+
         [Header("Rotation Settings")]
         public float rotationDuration = 1f;
         public Vector3 openRotationAngle = new Vector3(0f, 90f, 0f);
@@ -75,6 +79,7 @@ namespace ETS
         private void HandleFailure()
         {
             Debug.Log("Incorrect arrangement detected. Ejecting vapes!");
+            onIncorrectVapes?.Invoke();
 
             foreach (var slot in doorSlots)
             {
