@@ -4448,6 +4448,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1593867865}
     - target: {fileID: 2299324020944873990, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: offset
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299324020944873990, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
       propertyPath: releaseButton
       value: 
       objectReference: {fileID: 432920203}

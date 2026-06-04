@@ -22,7 +22,10 @@ namespace ETS
         private void Update()
         {
             if (isGrabbing)
+            {
                 item.transform.position = arm.transform.position - new Vector3(0, offset, 0);
+                item.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+            }
             else
             {
                 item.GetComponent<Rigidbody>().isKinematic = false;
