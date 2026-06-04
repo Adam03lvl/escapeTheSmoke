@@ -130,6 +130,10 @@ namespace ETS
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
+
+            Quaternion localOffset = Quaternion.Euler(-90f, 0f, 0f);
+            obj.transform.rotation = transform.rotation * localOffset;
+
             if (_manager != null)
             {
                 _manager.CheckAllSlots();
