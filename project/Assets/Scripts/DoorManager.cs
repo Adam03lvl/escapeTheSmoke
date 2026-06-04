@@ -25,6 +25,7 @@ namespace ETS
         public Vector3 openRotationAngle = new Vector3(0f, 90f, 0f);
 
         private bool _isRotating = false;
+        private bool _isCheckingSlots = false;
         private Quaternion _startRotation;
         private Quaternion _targetRotation;
 
@@ -47,11 +48,27 @@ namespace ETS
                     return; // Stop checking; someone is still holding or missing a vape
             }
 
+            // wait if already running check
+            if (_isCheckingSlots)
+                return;
+
+            // Start the delayed evaluation process
+            StartCoroutine(EvaluateSlotsDelayedRoutine());
+        }
+
+        private IEnumerator EvaluateSlotsDelayedRoutine()
+        {
+            _isCheckingSlots = true;
+
+            // Wait for exactly 1 second while vapes sit in the slots
+            yield return new WaitForSeconds(1f);
+
             // 2. Evaluate if every single slot contains its matching color configuration
             bool allCorrect = true;
             foreach (var slot in doorSlots)
             {
-                if (!slot.IsCorrect)
+                // Safety check in case a player managed to somehow rip an object out during the 1s delay
+                if (slot == null || !slot.IsFull || !slot.IsCorrect)
                 {
                     allCorrect = false;
                     break;
@@ -67,6 +84,8 @@ namespace ETS
             {
                 HandleFailure();
             }
+
+            _isCheckingSlots = false;
         }
 
         private void HandleSuccess()

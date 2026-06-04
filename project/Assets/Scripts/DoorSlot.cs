@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace ETS
 {
@@ -22,6 +23,10 @@ namespace ETS
         private float correctKey;
 
         public float tolerance = 0.07f;
+
+        [Header("Snap Events")]
+        [Tooltip("Functions or events to trigger when a vape is snapped into place")]
+        public UnityEvent onSnapVape;
 
         [Tooltip("Direction and power to launch the vape when ejected.")]
         [SerializeField]
@@ -133,6 +138,9 @@ namespace ETS
 
             Quaternion localOffset = Quaternion.Euler(-90f, 0f, 0f);
             obj.transform.rotation = transform.rotation * localOffset;
+
+            //unity event
+            onSnapVape?.Invoke();
 
             if (_manager != null)
             {
