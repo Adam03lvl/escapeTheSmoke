@@ -1085,6 +1085,10 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 847
       objectReference: {fileID: 0}
+    - target: {fileID: 2166154006350620073, guid: abc644a7a16f841428f751a3e9c63e0c, type: 3}
+      propertyPath: offset
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 2204374921255466111, guid: abc644a7a16f841428f751a3e9c63e0c, type: 3}
       propertyPath: m_VersionIndex
       value: 4139

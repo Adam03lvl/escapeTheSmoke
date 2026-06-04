@@ -21,6 +21,8 @@ namespace ETS
         [SerializeField]
         private float correctKey;
 
+        public float tolerance = 0.07f;
+
         [Tooltip("Direction and power to launch the vape when ejected.")]
         [SerializeField]
         private Vector3 ejectForceDirection = new Vector3(0f, 1f, -1f);
@@ -109,7 +111,8 @@ namespace ETS
                     correctCyan,
                     correctMagenta,
                     correctYellow,
-                    correctKey
+                    correctKey,
+                    tolerance
                 );
                 return matches;
             }
