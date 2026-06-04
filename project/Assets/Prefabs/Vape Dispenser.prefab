@@ -29,6 +29,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4122332507745480725}
   - {fileID: 7344593565375750542}
   - {fileID: 8068321409544616856}
   - {fileID: 7757373621417472507}
@@ -1642,6 +1643,116 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7935062196738176055, guid: abc644a7a16f841428f751a3e9c63e0c, type: 3}
   m_PrefabInstance: {fileID: 137199896911433647}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5785131191789146778
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6919890170070382049}
+    m_Modifications:
+    - target: {fileID: 696040824491457306, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 696040824491457306, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1085941205717876722, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1085941205717876722, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1085941205717876722, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1085941205717876722, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5192836720883474560, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_text
+      value: Vape-dispenser
+      objectReference: {fileID: 0}
+    - target: {fileID: 5192836720883474560, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_fontSize
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5192836720883474560, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 916323afa8eb77bc8b88ca31f2029e28, type: 2}
+    - target: {fileID: 5192836720883474560, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5192836720883474560, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -555401577586736618, guid: 916323afa8eb77bc8b88ca31f2029e28, type: 2}
+    - target: {fileID: 5192836720883474560, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5613173660958651256, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_Name
+      value: VapeDispenserScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.256
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.718
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.252
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.70710707
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.70710653
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+--- !u!4 &4122332507745480725 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+  m_PrefabInstance: {fileID: 5785131191789146778}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6971076684235959133
 PrefabInstance:
