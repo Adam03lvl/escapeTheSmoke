@@ -34,13 +34,13 @@ public class VapeAssembler : MonoBehaviour
     TextUpdate();
 
     p0 = Wheels[0].GetPercentage();
-    p1 = (100 - Wheels[0].GetPercentage()) / 3;
-    p2 = (100 - Wheels[0].GetPercentage() - Wheels[1].GetPercentage()) / 2;
-    p3 = (100 - Wheels[0].GetPercentage() - Wheels[1].GetPercentage() - Wheels[2].GetPercentage());
+    p1 = (100 - p0) / 3;
+    p2 = (100 - p0 - Wheels[1].GetPercentage()) / 2;
+    p3 = (100 - p0 - Wheels[1].GetPercentage() - Wheels[2].GetPercentage());
 
-    max1 = (100 - p0);
-    max2 = max1 - p1;
-    max3 = max2 - p2;
+    max1 = 100 - p0;
+    max2 = max1 - Wheels[1].GetPercentage();
+    max3 = max2 - Wheels[2].GetPercentage();
 
     if (Wheels[0].IsSelected)
     {

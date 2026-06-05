@@ -171,12 +171,6 @@ MonoBehaviour:
     - line: '|   preloadedAssets:'
     - line: '|   - {fileID: 11400000, guid: 794d4ec05a20ddf479be03c75b0227c5, type:
         2}'
-    - line: '|   - {fileID: 11400000, guid: 902df85cf36c1c04b9ecc4c0cd4e2cb0, type:
-        2}'
-    - line: '|   - {fileID: 1202708047374861023, guid: 2f62d464f2c1a0949a7352b2f4070f1c,
-        type: 2}'
-    - line: '|   - {fileID: -7758607252844571963, guid: 3f647f65a7e4a8e4a9f4bd9881e00158,
-        type: 2}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   m_HolographicPauseOnTrackingLoss: 1'
