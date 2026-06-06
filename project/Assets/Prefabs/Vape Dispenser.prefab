@@ -321,7 +321,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LAICHEN
+  m_text: Vape
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1718,11 +1718,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.256
+      value: 4.276
       objectReference: {fileID: 0}
     - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.718
+      value: 0.788
       objectReference: {fileID: 0}
     - target: {fileID: 7601405160269095567, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
       propertyPath: m_LocalPosition.z

@@ -7,10 +7,11 @@ public class VapeSpawner : MonoBehaviour
 
     public void SpawnVape()
     {
-        Instantiate(
+        GameObject vape = Instantiate(
             vapeObject,
             spawnPoint.position,
             spawnPoint.rotation * Quaternion.Euler(-90, 0, 0)
         );
+        VapeSpawnManager.Instance.AddNumber(vape);
     }
 }

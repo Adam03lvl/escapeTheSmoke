@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class WristMenu : MonoBehaviour
+public class WristMenuController : MonoBehaviour
 {
     [Header("UI Components")]
     [SerializeField]
