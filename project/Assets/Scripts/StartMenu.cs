@@ -12,6 +12,7 @@ public class StartMenu : MonoBehaviour
 
     public TMP_Text shopText;
     public TMP_Text message;
+    public TMP_Text instructions;
 
     public void SwitchButtons()
     {
@@ -21,6 +22,8 @@ public class StartMenu : MonoBehaviour
             {
                 if (LabButton != null)
                     LabButton.SetActive(false);
+
+                instructions.text = "";
 
                 message.text =
                     "De gemene Dr. Vapalicious heeft je opgesloten in zijn fabriek waar hij vapes maakt! Zijn snode plan is om Pukkelpop te vullen met zijn giftige vape-rook en het festival te verpesten. Zet de vapes in elkaar, ontgrendel de deur en maak een einde aan zijn snode plannen!";

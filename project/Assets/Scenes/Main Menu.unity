@@ -773,6 +773,7 @@ MonoBehaviour:
   LabButton: {fileID: 0}
   shopText: {fileID: 0}
   message: {fileID: 0}
+  instructions: {fileID: 0}
 --- !u!43 &394942790
 Mesh:
   m_ObjectHideFlags: 0
@@ -1238,6 +1239,7 @@ MonoBehaviour:
   LabButton: {fileID: 354086387}
   shopText: {fileID: 1835472036}
   message: {fileID: 1245113610}
+  instructions: {fileID: 2144981795}
 --- !u!1 &884071954
 GameObject:
   m_ObjectHideFlags: 0
@@ -1522,7 +1524,7 @@ GameObject:
   - component: {fileID: 1245113611}
   - component: {fileID: 1245113610}
   m_Layer: 7
-  m_Name: Text (TMP)
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2482,7 +2484,7 @@ GameObject:
   - component: {fileID: 2144981796}
   - component: {fileID: 2144981795}
   m_Layer: 7
-  m_Name: Text (TMP) (1)
+  m_Name: Instructions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
