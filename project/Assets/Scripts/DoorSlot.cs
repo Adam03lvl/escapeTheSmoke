@@ -56,16 +56,26 @@ namespace ETS
             {
                 foreach (var item in modelParts)
                 {
-                    MeshRenderer _meshRenderer = item.GetComponent<MeshRenderer>();
+                    MeshRenderer meshRenderer = item.GetComponent<MeshRenderer>();
+                    if (meshRenderer == null)
+                        continue;
+
                     Color newColor = CMYKToRGB(
                         correctCyan,
                         correctMagenta,
                         correctYellow,
                         correctKey
                     );
-                    _meshRenderer.material.color = newColor;
-                    _meshRenderer.material.EnableKeyword("_EMISSION");
-                    _meshRenderer.material.SetColor("_EmissionColor", newColor * 2f);
+
+                    // Enable emission on the shared material once
+                    meshRenderer.sharedMaterial.EnableKeyword("_EMISSION");
+
+                    // Use a property block just like Vape does
+                    MaterialPropertyBlock propBlock = new MaterialPropertyBlock();
+                    meshRenderer.GetPropertyBlock(propBlock);
+                    propBlock.SetColor("_BaseColor", newColor);
+                    propBlock.SetColor("_EmissionColor", newColor * 1.5f);
+                    meshRenderer.SetPropertyBlock(propBlock);
                 }
             }
         }

@@ -127,7 +127,7 @@ namespace ETS
 
             // Inject the color data into the property block without modifying the master asset file
             _propBlock.SetColor("_BaseColor", rgbColor);
-            _propBlock.SetColor("_EmissionColor", rgbColor * 3);
+            _propBlock.SetColor("_EmissionColor", rgbColor * 1.5f);
 
             // Push the changes back to the graphics renderer for Element 2
             _meshRenderer.SetPropertyBlock(_propBlock, 2);
