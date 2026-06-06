@@ -4485,6 +4485,18 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1300757167}
+    - target: {fileID: 2559338730144064305, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.35577607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2559338730144064305, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.35577607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2559338730144064305, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.3679245
+      objectReference: {fileID: 0}
     - target: {fileID: 2606801989141106436, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -4556,6 +4568,18 @@ PrefabInstance:
     - target: {fileID: 4653934832447260949, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
       propertyPath: m_VersionIndex
       value: 8604
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935822777240684167, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.40922034
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935822777240684167, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.40922034
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935822777240684167, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.41509432
       objectReference: {fileID: 0}
     - target: {fileID: 4953193710282494644, guid: 9928e861a9f88d04c899be61883aa282, type: 3}
       propertyPath: m_Mesh
@@ -7771,6 +7795,18 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1617312127}
+    - target: {fileID: 3525711912237545508, guid: 9e88b04411e241446969746abb57a64a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.3962264
+      objectReference: {fileID: 0}
+    - target: {fileID: 3525711912237545508, guid: 9e88b04411e241446969746abb57a64a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.3962264
+      objectReference: {fileID: 0}
+    - target: {fileID: 3525711912237545508, guid: 9e88b04411e241446969746abb57a64a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.3962264
+      objectReference: {fileID: 0}
     - target: {fileID: 3668962099440501559, guid: 9e88b04411e241446969746abb57a64a, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -15169,9 +15205,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WristMenu, Assembly-CSharp
-        m_MethodName: set_enabled
+      - m_Target: {fileID: 8116563057206851467}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -15181,8 +15217,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WristMenu, Assembly-CSharp
+      - m_Target: {fileID: 8116563057206851469}
+        m_TargetAssemblyTypeName: WristMenuHand, Assembly-CSharp
         m_MethodName: LoadMainMenu
         m_Mode: 1
         m_Arguments:
@@ -24065,6 +24101,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2486858584705872080, guid: 25f57e983237611968a8b419d08551c0, type: 3}
   m_PrefabInstance: {fileID: 8116563057206851466}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8116563057206851469 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 243875559624838629, guid: 25f57e983237611968a8b419d08551c0, type: 3}
+  m_PrefabInstance: {fileID: 8116563057206851466}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8116563057206851467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dc18a79561ac44399436888d7f713e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WristMenuHand
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

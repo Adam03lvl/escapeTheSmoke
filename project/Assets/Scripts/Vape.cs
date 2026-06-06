@@ -73,11 +73,6 @@ namespace ETS
             _grabbable = GetComponent<Grabbable>();
             _rb = GetComponent<Rigidbody>();
 
-            CyanValue = 0f; // Default to pure white (no color)
-            MagentaValue = 0.5f;
-            YellowValue = 0f;
-            KeyValue = 0.5f;
-
             // Set an initial starting color based on default values
             UpdateVapeColor();
         }
