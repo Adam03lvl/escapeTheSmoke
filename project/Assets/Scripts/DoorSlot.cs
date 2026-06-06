@@ -57,12 +57,15 @@ namespace ETS
                 foreach (var item in modelParts)
                 {
                     MeshRenderer _meshRenderer = item.GetComponent<MeshRenderer>();
-                    _meshRenderer.material.color = CMYKToRGB(
+                    Color newColor = CMYKToRGB(
                         correctCyan,
                         correctMagenta,
                         correctYellow,
                         correctKey
                     );
+                    _meshRenderer.material.color = newColor;
+                    _meshRenderer.material.EnableKeyword("_EMISSION");
+                    _meshRenderer.material.SetColor("_EmissionColor", newColor * 2f);
                 }
             }
         }
