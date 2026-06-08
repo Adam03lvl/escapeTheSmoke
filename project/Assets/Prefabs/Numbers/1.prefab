@@ -198,7 +198,7 @@ MonoBehaviour:
   _transferOnSecondSelection: 1
   _addNewPointsToFront: 0
   _forwardElement: {fileID: 0}
-  _oneGrabTransformer: {fileID: 0}
+  _oneGrabTransformer: {fileID: 4652118527417842995}
   _twoGrabTransformer: {fileID: 0}
   _targetTransform: {fileID: 3248176406844933817}
   _maxGrabPoints: -1

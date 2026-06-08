@@ -21,7 +21,9 @@ public class SubstanceWheel : MonoBehaviour
     float zRot = transform.rotation.eulerAngles.z;
     float normalized = (zRot / 360f) * 100f;
 
-    int floored = Mathf.FloorToInt(normalized / 5f) * 5;
+    if (normalized < 4f) return 0;
+
+    int floored = Mathf.CeilToInt(normalized / 5f) * 5;
     return floored;
   }
 

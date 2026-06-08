@@ -24,7 +24,6 @@ namespace ETS
     }
 
     public void UpdateTransform() => freeTransformer.UpdateTransform();
-
     public void EndTransform() => freeTransformer.EndTransform();
   }
 }

@@ -14,7 +14,6 @@ namespace ETS
 
     private GameObject tube => startSlot.tube;
     private bool isGrabbing = false;
-    private float timer = 0;
 
     void Awake()
     {

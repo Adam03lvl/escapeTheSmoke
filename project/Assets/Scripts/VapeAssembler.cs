@@ -6,8 +6,7 @@ using UnityEngine;
 public class VapeAssembler : MonoBehaviour
 {
   public List<SubstanceWheel> Wheels;
-  public TextMeshPro screen;
-  public TextMeshPro vapeScreen;
+  public List<TextMeshPro> screens;
 
   public VapeSlot slot;
 
@@ -30,7 +29,6 @@ public class VapeAssembler : MonoBehaviour
 
   private void Update()
   {
-    //if (slot.isFull)
     TextUpdate();
 
     p0 = Wheels[0].GetPercentage();
@@ -67,13 +65,7 @@ public class VapeAssembler : MonoBehaviour
 
   private void TextUpdate()
   {
-    int total = 0;
-    foreach (var w in Wheels)
-      total += w.GetPercentage();
-
-    vapeScreen.text = $"Total: {total}";
-    screen.text = "";
-    foreach (SubstanceWheel wheel in Wheels)
-      screen.text += $" {wheel.GetPercentage()} ";
+    for (int i = 0; i < Wheels.Count; i++)
+      screens[i].text = $"{Wheels[i].GetPercentage()}%";
   }
 }

@@ -265,7 +265,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 617185598472599587}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071066, z: -0, w: -0.707107}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: -0, w: -0.7071068}
   m_LocalPosition: {x: -1.997, y: 0.543, z: -0.536}
   m_LocalScale: {x: 0.0105, y: 0.0105, z: 0.0105}
   m_ConstrainProportionsScale: 1
@@ -536,8 +536,8 @@ GameObject:
   - component: {fileID: 8849654847909566277}
   - component: {fileID: 6882593178772350551}
   - component: {fileID: 3078746869478424922}
-  - component: {fileID: 1072922018710016718}
-  - component: {fileID: 6287856944400632575}
+  - component: {fileID: 364199867661272117}
+  - component: {fileID: 1665431357413050763}
   m_Layer: 0
   m_Name: door_2
   m_TagString: Untagged
@@ -622,56 +622,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1072922018710016718
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2379200786841405857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b82de0394c28a79d386ae11d81f4bef6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorManager
-  doorSlots:
-  - {fileID: 6070241449502296593}
-  - {fileID: 6712560948594967565}
-  - {fileID: 6524391037055065579}
-  onDoorUnlocked:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1072922018710016718}
-        m_TargetAssemblyTypeName: ETS.DoorManager, Assembly-CSharp
-        m_MethodName: OpenDoor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onIncorrectVapes:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  rotationDuration: 4
-  openRotationAngle: {x: 0, y: 90, z: 0}
---- !u!64 &6287856944400632575
-MeshCollider:
+--- !u!65 &364199867661272117
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -688,10 +640,69 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1774097401921288860, guid: 0dfd8a272382a74169a2f86bbfac7083, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 113.030685, y: 230, z: 12.280326}
+  m_Center: {x: -55.515335, y: 115, z: 0}
+--- !u!114 &1665431357413050763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2379200786841405857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ab20eb5ffce7747a2c56d49b388751, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ETS.DoorManager
+  doorSlots:
+  - {fileID: 6070241449502296593}
+  - {fileID: 6712560948594967565}
+  - {fileID: 6524391037055065579}
+  onDoorUnlocked:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1665431357413050763}
+        m_TargetAssemblyTypeName: ETS.DoorManager, Assembly-CSharp
+        m_MethodName: OpenDoor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlaySuccess
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onIncorrectVapes:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlayFailure
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  rotationDuration: 1
+  openRotationAngle: {x: 0, y: 90, z: 0}
 --- !u!1 &2548958203861731966
 GameObject:
   m_ObjectHideFlags: 0
@@ -1882,23 +1893,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3935971627069986890, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1187
+      value: 1517
       objectReference: {fileID: 0}
     - target: {fileID: 4739591484584997319, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 6975
+      value: 7305
       objectReference: {fileID: 0}
     - target: {fileID: 4999889720300537764, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1190
+      value: 1520
       objectReference: {fileID: 0}
     - target: {fileID: 7191578639872349281, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 798
+      value: 1128
       objectReference: {fileID: 0}
     - target: {fileID: 9025896657182928931, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1255
+      value: 1585
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7990026272620291831, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
@@ -2008,23 +2019,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3935971627069986890, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1187
+      value: 1517
       objectReference: {fileID: 0}
     - target: {fileID: 4739591484584997319, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 6975
+      value: 7305
       objectReference: {fileID: 0}
     - target: {fileID: 4999889720300537764, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1190
+      value: 1520
       objectReference: {fileID: 0}
     - target: {fileID: 7191578639872349281, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 798
+      value: 1128
       objectReference: {fileID: 0}
     - target: {fileID: 9025896657182928931, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1255
+      value: 1585
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2129,23 +2140,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3935971627069986890, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1187
+      value: 1517
       objectReference: {fileID: 0}
     - target: {fileID: 4739591484584997319, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 6975
+      value: 7305
       objectReference: {fileID: 0}
     - target: {fileID: 4999889720300537764, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1190
+      value: 1520
       objectReference: {fileID: 0}
     - target: {fileID: 7191578639872349281, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 798
+      value: 1128
       objectReference: {fileID: 0}
     - target: {fileID: 9025896657182928931, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
       propertyPath: m_VersionIndex
-      value: 1255
+      value: 1585
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7990026272620291831, guid: 12e1ebc906b70d84dbc4883f39884af2, type: 3}
