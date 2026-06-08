@@ -1795,6 +1795,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 4741216733700365643, guid: 25f57e983237611968a8b419d08551c0, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
