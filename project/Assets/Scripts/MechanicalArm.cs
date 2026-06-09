@@ -7,15 +7,14 @@ namespace ETS
     public Transform handleR;
     public Transform handleL;
     public GameObject selectorBox;
-    public GameObject item;
     public Color hint;
 
     public float speed;
-    public bool canGrab = false;
-
     private Material hintMaterial;
     private Vector3 movement = Vector3.zero;
 
+    public GameObject item { get; private set; }
+    public bool CanGrab { get; private set; } = false;
     private float GetSignedAngle(float angle) => (angle > 180) ? angle - 360 : angle;
 
     private void Start()
@@ -43,7 +42,7 @@ namespace ETS
     {
       hint.a = 0.5f;
       hintMaterial.color = hint;
-      canGrab = true;
+      CanGrab = true;
       item = other.gameObject;
     }
 
@@ -51,7 +50,8 @@ namespace ETS
     {
       hint.a = 0f;
       hintMaterial.color = hint;
-      canGrab = false;
+      CanGrab = false;
+      item = null;
     }
   }
 }

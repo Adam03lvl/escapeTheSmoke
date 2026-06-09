@@ -25,7 +25,7 @@ namespace ETS
 
     private void Update()
     {
-      if (!isPINCorrect && pinSlots.TrueForAll((slot) => slot.isCorrect))
+      if (!isPINCorrect && pinSlots.TrueForAll((slot) => slot.IsCorrect))
       {
         isPINCorrect = true;
         confirmSound.Play();
@@ -33,7 +33,7 @@ namespace ETS
         InstructionManager.Instance.NextComputerInstruction();
       }
 
-      if (!isAuthorized && sqSlots.TrueForAll((slot) => slot.isCorrect))
+      if (!isAuthorized && sqSlots.TrueForAll((slot) => slot.IsCorrect))
       {
         isAuthorized = true;
         confirmSound.Play();

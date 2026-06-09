@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace ETS
@@ -7,12 +8,13 @@ namespace ETS
     public GameObject wheelsParent;
     public float rotationDuration = 1f;
 
-    private WheelSelection[] wheels;
-    private Quaternion _startRotation;
-    private Quaternion _targetRotation;
-    private float _elapsedTime = 0f;
-    private bool _isRotating = false;
+    [SerializeField]
+    private Vector3 openRotationAngle = new Vector3(0f, 90f, 0f);
+    private Quaternion startRotation;
+    private Quaternion targetRotation;
 
+    private WheelSelection[] wheels;
+    private bool isRotating = false;
 
     public bool isEnabled { get; private set; } = false;
     public bool solved { get; private set; } = false;
@@ -22,8 +24,8 @@ namespace ETS
       wheels = wheelsParent.GetComponentsInChildren<WheelSelection>();
       wheelsParent.SetActive(false);
 
-      _startRotation = transform.rotation;
-      _targetRotation = Quaternion.Euler(0, 90f, 0);
+      startRotation = transform.localRotation;
+      targetRotation = startRotation * Quaternion.Euler(openRotationAngle);
     }
 
     void Update()
@@ -37,7 +39,7 @@ namespace ETS
           return;
       }
 
-      if (!_isRotating)
+      if (!isRotating)
         OpenDoor();
 
       solved = true;
@@ -51,23 +53,24 @@ namespace ETS
 
     private void OpenDoor()
     {
-      _isRotating = true;
-      _elapsedTime = 0f;
+      isRotating = true;
       StartCoroutine(RotateDoor());
     }
 
-    private System.Collections.IEnumerator RotateDoor()
+    private IEnumerator RotateDoor()
     {
-      while (_elapsedTime < rotationDuration)
+      float elapsedTime = 0f;
+
+      while (elapsedTime < rotationDuration)
       {
-        _elapsedTime += Time.deltaTime;
-        float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_elapsedTime / rotationDuration));
-        transform.rotation = Quaternion.Lerp(_startRotation, _targetRotation, t);
+        elapsedTime += Time.deltaTime;
+        float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsedTime / rotationDuration));
+        transform.rotation = Quaternion.Lerp(startRotation, targetRotation, t);
         yield return null;
       }
 
-      transform.rotation = _targetRotation;
-      _isRotating = false;
+      transform.rotation = targetRotation;
+      isRotating = false;
     }
   }
 }

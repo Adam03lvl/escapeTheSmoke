@@ -977,10 +977,10 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 32776
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 3221241847
+    m_Bits: 3221258231
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -1115,7 +1115,7 @@ MonoBehaviour:
   handleL: {fileID: 813705086885531076}
   selectorBox: {fileID: 7209598213192786174}
   item: {fileID: 0}
-  hint: {r: 0.2784314, g: 1, b: 0.4862745, a: 0}
+  hint: {r: 0.15686275, g: 1, b: 0, a: 0}
   speed: 2
   canGrab: 0
 --- !u!1 &1019765297235521373
@@ -3643,8 +3643,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.08370042, z: 0.5122839}
-  m_Center: {x: -0.5, y: 0.008149743, z: 0.2561419}
+  m_Size: {x: 1.9999971, y: 0.08370042, z: 0.5122839}
+  m_Center: {x: -0.45885563, y: 0.008149743, z: 0.25614184}
 --- !u!1 &2721989804495784717
 GameObject:
   m_ObjectHideFlags: 0
@@ -45699,6 +45699,7 @@ MonoBehaviour:
   arm: {fileID: 6853169926284850211}
   grabButton: {fileID: 8814748482839938232}
   releaseButton: {fileID: 5641162415171732558}
+  offset: 0.1
 --- !u!1 &8156211590310108028
 GameObject:
   m_ObjectHideFlags: 0

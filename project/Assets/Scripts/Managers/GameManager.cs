@@ -15,7 +15,6 @@ namespace ETS
     public State state = State.PIN;
 
     public ExtractionMachine extractionMachine;
-    public BreathingMachine breathingMachine;
     public CentralComputer centralComputer;
     public ExitDoor exitDoor;
     public GameObject lightsParent;

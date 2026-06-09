@@ -31,7 +31,6 @@ namespace ETS
       if (!hasExtracted && starterSlot.IsCorrect)
       {
         hasExtracted = true;
-        Destroy(starterSlot.gameObject);
         SpawnOutput();
         InstructionManager.Instance.NextExtractionInstruction();
       }
