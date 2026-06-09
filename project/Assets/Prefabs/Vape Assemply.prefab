@@ -1402,8 +1402,7 @@ MonoBehaviour:
   - {fileID: 8311255829666920174}
   - {fileID: 7711524262124286714}
   - {fileID: 2085250427259377602}
-  screen: {fileID: 8004658695990578997}
-  vapeScreen: {fileID: 8004658695990578997}
+  screens: []
   slot: {fileID: 255640785304045008}
 --- !u!1 &1283278622239035864
 GameObject:
@@ -5457,8 +5456,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1656714215679380494, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 1656714215679380494, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.119
+      value: -0.495
       objectReference: {fileID: 0}
     - target: {fileID: 4595028082458116079, guid: d539978522271752b8f76b7a5d8691f7, type: 3}
       propertyPath: m_VersionIndex
