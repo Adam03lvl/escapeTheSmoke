@@ -10,13 +10,13 @@ namespace ETS
     END
   }
 
-  public class GameManager : Singleton<GameManager>
+  public class LabLevelManager : Singleton<LabLevelManager>
   {
     public State state = State.PIN;
 
     public ExtractionMachine extractionMachine;
     public CentralComputer centralComputer;
-    public ExitDoor exitDoor;
+    public LabExitDoor exitDoor;
     public GameObject lightsParent;
 
     private void Start()

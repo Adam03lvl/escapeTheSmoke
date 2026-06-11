@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ETS
 {
-  public class ExitDoor : MonoBehaviour
+  public class LabExitDoor : MonoBehaviour
   {
     public GameObject wheelsParent;
     public float rotationDuration = 1f;
@@ -13,7 +13,7 @@ namespace ETS
     private Quaternion startRotation;
     private Quaternion targetRotation;
 
-    private WheelSelection[] wheels;
+    private DoorWheel[] wheels;
     private bool isRotating = false;
 
     public bool isEnabled { get; private set; } = false;
@@ -21,7 +21,7 @@ namespace ETS
 
     void Awake()
     {
-      wheels = wheelsParent.GetComponentsInChildren<WheelSelection>();
+      wheels = wheelsParent.GetComponentsInChildren<DoorWheel>();
       wheelsParent.SetActive(false);
 
       startRotation = transform.localRotation;
@@ -33,7 +33,7 @@ namespace ETS
       if (!isEnabled || solved)
         return;
 
-      foreach (WheelSelection wheel in wheels)
+      foreach (DoorWheel wheel in wheels)
       {
         if (!wheel.IsCorrect)
           return;

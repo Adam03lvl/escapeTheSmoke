@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class WheelSelection : MonoBehaviour
+public class DoorWheel : MonoBehaviour
 {
   public Transform heightCheck;
   public TextMeshPro screen;

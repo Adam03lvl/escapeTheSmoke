@@ -2290,6 +2290,10 @@ PrefabInstance:
       propertyPath: ParentTransform
       value: 
       objectReference: {fileID: 1889973590}
+    - target: {fileID: 4527913449387235975, guid: a0a1d9cfb9ab84446bb60f56d053bf4e, type: 3}
+      propertyPath: opacity
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5182220897389056421, guid: a0a1d9cfb9ab84446bb60f56d053bf4e, type: 3}
       propertyPath: m_Name
       value: Controller Menu
